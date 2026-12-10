@@ -1,0 +1,27 @@
+name: release
+# Al crear una etiqueta vX.Y.Z (git tag v1.0.0 && git push origin v1.0.0)
+# se publica un ZIP con: jar de Java, .exe de Windows, datos y docs/4 idiomas.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Pruebas
+        run: |
+          chmod +x probar-todo.sh java/*.sh windows-dotnet/*.sh herramientas/*.py scripts/*.sh
+          ./probar-todo.sh
+      - name: Empaquetar ZIP de la release
+        run: ./scripts/empaquetar-release.sh "${GITHUB_REF_NAME}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: paginas-amarillas-ayuntamiento-mostoles-*.zip
+          generate_release_notes: true

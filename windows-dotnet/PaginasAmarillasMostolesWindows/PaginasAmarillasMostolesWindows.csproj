@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Páginas Amarillas del Ayuntamiento de Móstoles — versión Windows (.NET 8 LTS).
+    En Linux/macOS también compila (dotnet run), lo que permite probarla en
+    cualquier sitio. RollForward=LatestMajor permite ejecutarla en equipos
+    con solo .NET 10 sin reinstalar. En Windows basta el runtime de .NET 8
+    (o publicar como autocontenido para no necesitarlo).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RollForward>LatestMajor</RollForward>
+    <AssemblyName>PaginasAmarillasMostoles</AssemblyName>
+    <RootNamespace>PaginasAmarillasMostoles</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+</Project>
